@@ -178,6 +178,6 @@ const result2 = arr.filter(isEvenNumber).map(square).map(square).reduce(sum, 0)
 // console.log(result);
 
 
-const arr = [1, [2,3], [3,4,5]];
-const return = [1, 2, 3, 3, 4, 5]
+// const arr = [1, [2,3], [3,4,5]];
+// const return = [1, 2, 3, 3, 4, 5]
 
