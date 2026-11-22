@@ -40,8 +40,6 @@ body: {}
 
 
 # Gets the average ratings of all the students for the course 1234
-
-
 1. GET /api/v1/courses/1234/ratings (X)
 2. GET /api/v1/courses/1234/averageRatings (Acceptable)
 3. GET /api/course/rating/1234 (X)
