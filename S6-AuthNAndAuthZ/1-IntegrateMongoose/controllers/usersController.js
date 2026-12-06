@@ -1,6 +1,9 @@
 const usersModel = require("../models/usersModel");
+const bcrypt = require('bcrypt');
+const SALT_ROUND = 5;
 
 const registerUser = async (user) => {
+    user.password = bcrypt.hashSync(user.password,SALT_ROUND )
     const dbUser = await usersModel.create(user);
     return dbUser;
 };
@@ -17,8 +20,13 @@ const loginUser = async (email, password) => {
         throw new Error("User not found");
     }
 
-    const isSamePassword = dbUser.password == password;
-    
+
+    // const userHashedPassword = bcrypt.hashSync(password, SALT_ROUND);
+    // console.log(dbUser.password, userHashedPassword);
+    // const isSamePassword = dbUser.password == userHashedPassword;
+   
+    const isSamePassword = bcrypt.compareSync(password, dbUser.password);
+   
     if (!isSamePassword) {
         throw new Error("Invalid Password");
     }
