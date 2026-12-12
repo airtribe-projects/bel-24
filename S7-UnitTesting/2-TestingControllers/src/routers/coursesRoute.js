@@ -1,5 +1,7 @@
 const express = require('express');
 const router = express.Router();
+const {isAuthorized} = require('../middlewares/authMiddleware');
+router.use(isAuthorized);
 
 const {getAllCourses, getCourseById, createACourse} = require('../controllers/coursesController');
 

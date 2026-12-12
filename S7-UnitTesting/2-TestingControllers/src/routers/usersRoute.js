@@ -1,8 +1,6 @@
 const express = require("express");
 const router = express.Router();
 const {registerUser, loginUser} = require("../controllers/usersController");
-const {isAuthorized} = require('../middlewares/authMiddleware');
-router.use(isAuthorized);
 
 router.post("/register", async (req, res) => {
     const user = req.body;

@@ -2,8 +2,6 @@ require('dotenv').config();
 const express = require('express');
 const {logger} = require('./middlewares/loggerMiddleware');
 
-const {isAuthorized} = require('./middlewares/authMiddleware');
-
 const mongoose = require("mongoose");   // ODM, ORM
 const MONGODB_URI = process.env.MONGODB_URI;
 
@@ -19,8 +17,8 @@ const usersRouter = require('./routers/usersRoute');
 const app = express();
 app.use(express.json());
 app.use(logger);
-// app.use(isAuthorized);
-app.use("/api/v1/courses", isAuthorized, coursesRouter);
+
+app.use("/api/v1/courses", coursesRouter);
 app.use("/api/v1/users", usersRouter);
 
 app.get('/', (req, res) => {
