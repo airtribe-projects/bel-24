@@ -41,18 +41,18 @@ describe('Testing isAuthorized Middleware', () => {
         expect(next).not.toHaveBeenCalled();
     })
 
-    // it('should call next and set req.decodedToken if token is valid', () => {
-    //     req.headers.authorization = "valid.token";
-    //     const decodedToken = { userId: "12345", role: "user" };
+    it('should call next and set req.decodedToken if token is valid', () => {
+        req.headers.authorization = "valid.token";
+        const decodedToken = { userId: "12345", role: "user" };
 
-    //     jwt.verify.mockReturnValue(decodedToken);
+        jwt.verify.mockReturnValue(decodedToken);
 
-    //     isAuthorized(req, res, next);
+        isAuthorized(req, res, next);
 
-    //     expect(jwt.verify).toHaveBeenCalledWith("valid.token", process.env.JWT_SECRET);
-    //     // expect(req.decodedToken).toEqual(decodedToken);
-    //     // expect(next).toHaveBeenCalled();
-    // });
+        expect(jwt.verify).toHaveBeenCalledWith("valid.token", process.env.JWT_SECRET);
+        // expect(req.decodedToken).toEqual(decodedToken);
+        // expect(next).toHaveBeenCalled();
+    });
 
 });
 

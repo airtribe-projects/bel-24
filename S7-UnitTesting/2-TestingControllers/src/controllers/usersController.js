@@ -4,7 +4,8 @@ const SALT_ROUND = 5;
 const jwt = require('jsonwebtoken');
 const JWT_SECRET_KEY = process.env.JWT_SECRET_KEY;
 
-const registerUser = async (user) => {
+const registerUser = async (reqUser) => {
+    const user = {...reqUser};
     user.password = bcrypt.hashSync(user.password,SALT_ROUND )
     const dbUser = await usersModel.create(user);
     return dbUser;
