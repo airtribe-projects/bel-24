@@ -144,3 +144,19 @@ app.get('/api/posts/:id', (req, res) => {
 app.listen(3000, () => {
   console.log('Server running on port 3000');
 });
+
+
+// How to set HTTP only cookie:  Set by server
+
+
+// Set-Cookie: jwt=eyJhbGciOi...;  HttpOnly; Secure; SameSite; hdfc.bank.in
+
+/*
+fetch("/api/user", {
+
+ method: "GET",
+
+ credentials: "include",
+
+});
+*/
